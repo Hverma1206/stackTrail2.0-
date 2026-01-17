@@ -1,5 +1,6 @@
 import { useEffect, useState, useCallback } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
+import ReactMarkdown from 'react-markdown'
 // import { api } from '../lib/api.js' // Commented out - using hardcoded data
 import { getScenarioById, getStepById } from '../data/scenarios.js'
 import { evaluateScenarioWithGemini } from '../lib/gemini.js'
@@ -221,10 +222,27 @@ const PlayScenario = () => {
                 </p>
               </div>
             ) : aiEvaluation ? (
-              <div className="prose prose-invert max-w-none">
-                <div className="text-zinc-300 leading-relaxed whitespace-pre-wrap">
+              <div className="prose prose-invert prose-sm max-w-none">
+                <ReactMarkdown
+                  components={{
+                    h1: ({...props}) => <h1 className="text-2xl font-bold text-white mb-4 mt-6" {...props} />,
+                    h2: ({...props}) => <h2 className="text-xl font-bold text-white mb-3 mt-5" {...props} />,
+                    h3: ({...props}) => <h3 className="text-lg font-semibold text-white mb-2 mt-4" {...props} />,
+                    p: ({...props}) => <p className="text-zinc-300 leading-relaxed mb-4" {...props} />,
+                    ul: ({...props}) => <ul className="list-disc list-inside text-zinc-300 mb-4 space-y-2" {...props} />,
+                    ol: ({...props}) => <ol className="list-decimal list-inside text-zinc-300 mb-4 space-y-2" {...props} />,
+                    li: ({...props}) => <li className="text-zinc-300" {...props} />,
+                    strong: ({...props}) => <strong className="font-bold text-white" {...props} />,
+                    em: ({...props}) => <em className="italic text-zinc-200" {...props} />,
+                    code: ({inline, ...props}) => 
+                      inline 
+                        ? <code className="bg-zinc-800 text-green-400 px-1.5 py-0.5 rounded text-sm font-mono" {...props} />
+                        : <code className="block bg-zinc-800 text-green-400 p-3 rounded text-sm font-mono overflow-x-auto mb-4" {...props} />,
+                    blockquote: ({...props}) => <blockquote className="border-l-4 border-green-500 pl-4 italic text-zinc-400 my-4" {...props} />,
+                  }}
+                >
                   {aiEvaluation}
-                </div>
+                </ReactMarkdown>
               </div>
             ) : (
               <div className="text-zinc-500 italic">
